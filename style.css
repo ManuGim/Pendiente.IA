@@ -1,0 +1,850 @@
+/* =========================================
+   PendienteIA - Landing Page Single Dark Mode
+   Paleta: #121212 fondo, #FFFFFF principal, #BCBCBC secundario, #D6FF00 acento
+   ========================================= */
+:root {
+  /* Colores base - SIN CAMBIOS - identidad visual preservada */
+  --bg-color: #121212;        /* Fondo dominante - estético dark mode */
+  --text-color: #FFFFFF;      /* Texto principal */
+  --muted-color: #BCBCBC;     /* Texto secundario, subtítulos, placeholders */
+  --accent-color: #D6FF00;    /* Acento verde lima - usado con moderación */
+  --accent-hover: #B3E000;    /* Hover del acento (15% más oscuro) */
+  --card-bg: #1A1A1A;         /* Fondo de cards - ligeramente más claro que #121212 */
+  --card-border: #2A2A2A;     /* Borde sutil de cards */
+  --bg-glow: rgba(214, 255, 0, 0.15); /* Glow sutil detrás de elementos */
+  --error-bg: #3A1A1A;
+  --success-bg: rgba(39, 174, 96, 0.1);
+}
+
+/* =========================================
+   Tipografía - Inter, sans-serif geométrica
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+/* Tamaños de fuente y pesos - jerarquía actualizada */
+.h1 { font-size: 68px; font-weight: 700; line-height: 1.1; }
+.h2 { font-size: 44px; font-weight: 600; line-height: 1.3; }
+.h3 { font-size: 26px; font-weight: 500; line-height: 1.4; }
+.body { font-size: 20px; font-weight: 400; line-height: 1.55; }
+.caption { font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+.label { font-size: 15px; font-weight: 500; }
+
+/* Botón primario global - usado en filtros, "Cómo funciona", etc. */
+.btn-primary {
+  display: inline-block;
+  padding: 18px 36px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #121212;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Estados de enlace explícitos — evita que el navegador aplique colores de visited/link */
+.btn-primary:link,
+.btn-primary:visited {
+  color: #FFFFFF;
+  background-color: #121212;
+  text-decoration: none;
+}
+
+/* Hover: fondo blanco, texto negro */
+.btn-primary:hover {
+  background-color: #FFFFFF;
+  color: #121212;
+}
+
+/* Estado activo */
+.btn-primary:active {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+/* =========================================
+   RESPONSIVE - mobile-first
+   ========================================= */
+.max-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Espaciado base 8 - márgenes entre secciones */
+section {
+  padding: 64px 0; /* desktop: 64-96px, se usará media queries para mobile */
+}
+
+/* =========================================
+   HEADER - contenedor max-width, logo a la izquierda, indicador a la derecha
+   ========================================= */
+.app-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: #161616;
+  padding: 20px 0;
+  margin-bottom: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  left: 0;
+}
+
+.app-header .max-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.logo-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted-color);
+}
+
+/* Logo imagen */
+.logo-img {
+  width: auto;
+  height: 44px;
+  margin-left: 8px;
+  border: none;
+  background: transparent;
+  object-fit: contain;
+  display: block;
+}
+
+/* Indicador de estado pequeño al lado del logo (sin texto) */
+.header-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.dot-conectando { background: var(--muted-color); }
+.dot-ia-activa { background: var(--accent-color); }
+.dot-sin-conexion { background: #e74c3c; }
+
+/* Estado principal del header indicator (para retrocompatibilidad) */
+.header-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.625rem;
+  font-weight: 600;
+  margin-left: 12px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.indicator-conectando { background: var(--muted-color); color: var(--bg-color); font-weight: 600; }
+.indicator-ia-activa { background: var(--accent-color); color: var(--bg-color); font-weight: 600; }
+.indicator-sin-conexion { background: #e74c3c; color: white; font-weight: 600; }
+
+/* =========================================
+   HERO sección - compacta, sin 100vh, altura controlada
+   ========================================= */
+.hero-section {
+  position: relative;
+  padding-top: 100px;
+  padding-bottom: 64px;
+  background: #D6FF00;
+}
+
+.hero-section .max-container {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.hero-text {
+  max-width: 540px;
+  padding-right: 24px;
+}
+
+.hero-title {
+  margin-bottom: 16px;
+  color: #121212;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  color: #121212;
+  margin-bottom: 24px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: #121212;
+  margin: 16px 0 36px 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Botón primario en hero - contraste sobre fondo #D6FF00 */
+.hero .btn-primary {
+  display: inline-block;
+  padding: 18px 36px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #121212;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Colores explícitos para el botón — reset de estados visited/link */
+.hero .btn-primary:link,
+.hero .btn-primary:visited {
+  color: #FFFFFF;
+  background-color: #121212;
+  text-decoration: none;
+}
+
+.hero .btn-primary:hover,
+.hero .btn-primary:active {
+  background-color: #FFFFFF;
+  color: #121212;
+  text-decoration: none;
+}
+
+/* Estado normal del botón */
+.hero .btn-primary {
+  display: inline-block;
+  padding: 18px 36px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #121212;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Hover: fondo blanco, texto negro */
+.hero .btn-primary:hover {
+  background-color: #FFFFFF;
+  color: #121212;
+}
+
+.hero .btn-primary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.hero-mockup {
+  self-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mockup visual: conversación → IA → pendiente (UN SOLO HILLO coherente) */
+.chat-mockup {
+  background: #1A1A1A;
+  border: 1px solid #FFFFFF;
+  border-radius: 16px;
+  text-align: left;
+  max-width: 520px;
+  padding: 24px;
+}
+
+.chat-bubble {
+  padding: 6px 12px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  display: block;
+  background: #2A2A2A;
+  color: #BCBCBC;
+  margin: 4px 0;
+}
+
+.mensaje { color: #BCBCBC; }
+.ye { color: #FFFFFF; }
+
+.seta {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 18px;
+  color: #D6FF00;
+  animation: flecha-down 2s ease-in-out infinite;
+}
+
+@keyframes flecha-down {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.6; transform: translateY(3px); }
+}
+
+.transform-result {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.card-result {
+  background: #D6FF00;
+  color: #121212;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   CÓMO FUNCIONA - 3 cards con textos actualizados, altura reducida
+   ========================================= */
+.como-funciona-section {
+  background: var(--bg-color);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+/* Grid de 3 cards en desktop, 1 columna en mobile */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Card individual de cómo funciona - altura reducida */
+.card-funciona {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.card-funciona:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* Número grande dentro de la card */
+.icon-funciona {
+  width: 36px;
+  height: 36px;
+  background: var(--accent-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 18px;
+  color: var(--bg-color);
+}
+
+/* Título y descripción */
+.card-funciona-titulo {
+  margin-bottom: 6px;
+  color: var(--text-color);
+  font-size: 15px;
+}
+
+/* Texto de descripción con clamp para responsivo */
+.card-funciona-descripcion {
+  font-size: 17px;
+  color: var(--muted-color);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* Animación staggered fade-in + slide-up para las 3 cards */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Aplicar delay escalonado a cada card */
+.cards-grid .card-funciona:nth-child(1) { animation: fadeSlideUp 0.5s ease forwards; }
+.cards-grid .card-funciona:nth-child(2) { animation: fadeSlideUp 0.7s ease forwards; }
+.cards-grid .card-funciona:nth-child(3) { animation: fadeSlideUp 0.9s ease forwards; }
+
+/* =========================================
+   PENDIENTES DETECTADOS - Indicadores + Filtros + Grid una sola columna
+   ========================================= */
+.pendientes-section {
+  position: relative;
+  z-index: 1;
+  /* padding-top reducido ya que hay indicadores arriba */
+}
+
+/* Línea de estado simple debajo del título */
+.indicators-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--muted-color);
+}
+
+.indicador {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.indicador-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.indicador-label {
+  color: var(--muted-color);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Título */
+.pendientes-h2 {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-color);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Estado vacío cuando no hay pendientes */
+.pendientes-vacio {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 48px 20px;
+  text-align: center;
+  margin: 0 24px;
+  color: var(--muted-color);
+}
+
+.pendientes-vacio .indicador-punto-vacio {
+  width: 40px;
+  height: 40px;
+  background: rgba(214, 255, 0, 0.1);
+  border: 1px solid var(--accent-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 24px;
+  color: var(--accent-color);
+}
+
+.pendientes-vacio span {
+  display: block;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* Contenedor grid: lista de pendientes */
+.pendientes-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* Mobile-first: 1 columna */
+@media (max-width: 1024px) {
+  .pendientes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop: 2 columnas */
+@media (min-width: 1025px) {
+  .pendientes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Filtros --- */
+.filters-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted-color);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: scale(1.02);
+}
+
+/* Filtro activo: fondo lime, texto oscuro */
+.filter-btn.filter-activo {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.filter-btn.filter-activo:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--bg-color);
+  transform: scale(1.02);
+}
+
+/* --- Grid de cards de pendientes (desktop: 2 columnas, mobile: 1 columna) --- */
+.pendientes-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* Mobile-first: 1 columna */
+@media (max-width: 768px) {
+  .pendientes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .pendientes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .pendientes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Card de pendiente - rediseño: compacta, izquierda-alineada, no centrada */
+.pendiente-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: block;
+  height: auto;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.pendiente-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-4px);
+}
+
+/* Badge de categoría arriba - usa acento moderadamente */
+.pendiente-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: rgba(214, 255, 0, 0.1);
+  color: var(--accent-color);
+}
+
+/* Estado activo (tipo SEGUIMIENTO) - badge con fondo lime */
+.pendiente-badge.badge-activo {
+  background: var(--accent-color);
+  color: var(--bg-color);
+}
+
+/* Texto del pendiente - peso visual mayor, izquierda */
+.pendiente-texto {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Meta info: fecha + autor + canal - arriba a la derecha */
+.pendiente-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted-color);
+  margin-top: 4px;
+}
+
+.pendiente-meta .pendiente-fecha {
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+/* Badge de origen (Gmail por defecto) */
+.pendiente-badge-origen {
+  display: inline-block;
+  padding: 3px 6px;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  background: rgba(214, 255, 0, 0.1);
+  color: var(--accent-color);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* =========================================
+   SECCIÓN CLOSE - antes del footer
+   ========================================= */
+.close-section {
+  background: var(--bg-color);
+  padding: 48px 0;
+}
+
+.close-content {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.close-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+.close-texto {
+  font-size: 14px;
+  color: var(--muted-color);
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.app-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--card-border);
+  margin-top: 48px;
+}
+
+.app-footer .max-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo-footer {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.footer-texto {
+  font-size: 11px;
+  color: var(--muted-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVE - mobile-first
+   ========================================= */
+@media (max-width: 767px) {
+  /* Header: stack vertical, indicador centrado o a la derecha */
+  .app-header .max-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .logo-subtitle { display: none; }
+
+  .header-indicator {
+    margin-left: 0;
+  }
+
+  .hero-subtitle { -webkit-line-clamp: 3; }
+  .hero-desc { font-size: 17px; margin: 16px 0 36px 0; }
+  .btn-primary { padding: 18px 36px; font-size: 17px; }
+  .chat-mockup { padding: 16px; margin-top: 24px; }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .card-funciona { padding: 20px 16px; }
+  .icon-funciona { width: 32px; height: 32px; font-size: 16px; margin-bottom: 12px; }
+  .card-funciona-titulo { font-size: 14px; }
+  .card-funciona-descripcion { font-size: 15px; }
+
+  .indicators-bar { gap: 24px; margin-bottom: 24px; }
+  .indicador-num { font-size: 40px; }
+
+  .filters-bar { flex-direction: column; align-items: center; gap: 8px; }
+  .filter-btn { width: 100%; padding: 12px; font-size: 14px; }
+
+  .pendientes-grid { grid-template-columns: 1fr; }
+  .pendiente-card { padding: 16px; }
+  .pendiente-texto { font-size: 15px; }
+
+  .pendiente-meta { font-size: 10px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .pendiente-meta .pendiente-fecha { margin-top: 2px; }
+
+  .close-section { padding: 32px 0; }
+  .close-title { font-size: 18px; }
+
+  .app-footer .max-container { justify-content: center; }
+  .logo-footer { margin-bottom: 8px; }
+  .footer-texto { text-align: center; }
+}
+
+@media (max-width: 767px) {
+  .hero-section .max-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-text { max-width: 100%; padding-right: 0; }
+  .hero-mockup { order: 2; }
+  .chat-mockup { max-width: 100%; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pendientes-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .app-header .max-container { gap: 24px; }
+  .indicators-bar { gap: 32px; }
+  .filters-bar { gap: 8px; }
+}
+
+@media (min-width: 1025px) {
+  /* Desktop grande: layout completo */
+
+  .hero-section .max-container { max-width: 1100px; }
+
+  .indicators-bar { gap: 48px; margin-bottom: 40px; }
+  .filters-bar { gap: 16px; }
+
+  .pendientes-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .app-footer .max-container { justify-content: space-between; }
+}
+
+/* ----------------- DIAGNÓSTICO LOGOS ------------ */
+/* Descomentá las siguientes líneas si el logo no se ve para debuguear:
+.logo-img {
+  border: 2px solid red !important;
+  background: rgba(255,0,0,0.1) !important;
+}
+.logo-right {
+  border: 2px solid red !important;
+  background: rgba(255,0,0,0.1) !important;
+}
+----------------------- */
+
+/* Regla para asegurar visibilidad mínima del logo */
+.logo-img,
+.logo-right {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+*/

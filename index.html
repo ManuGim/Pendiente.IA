@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PendienteIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================
+     HEADER - con contenedor max-width, indicador dinámico a la derecha
+     ========================================= -->
+  <header class="app-header">
+    <div class="max-container">
+<span class="logo">PendienteIA</span>
+      <span class="logo-right">
+        <img src="logo-pendienteia.png" alt="PendienteIA" class="logo-img">
+        <span class="header-indicator-dot" style="background: var(--muted-color);"></span>
+      </span>
+      <span class="logo-subtitle">Asistente inteligente de pendientes</span>
+    </div>
+  </header>
+
+<!-- =========================================
+      HERO principal - compacto, 2 columnas desktop, 1 columna mobile
+      ========================================= -->
+  <section class="hero-section">
+    <div class="max-container">
+      <div class="hero-text">
+        <h1 class="hero-title">Todo lo que no te podés olvidar.</h1>
+        <p class="hero-subtitle">PendienteIA analiza tus mensajes y transforma automáticamente compromisos, respuestas, cobros y seguimientos en pendientes claros.</p>
+        <p class="hero-desc">Vos seguí trabajando. PendienteIA se ocupa de encontrar lo que quedó pendiente.</p>
+
+        <!-- Botón: Ver mis pendientes -->
+        <a href="#pendientes" class="btn-primary">Ver mis pendientes</a>
+      </div>
+      <div class="hero-mockup">
+        <div class="chat-mockup">
+          <div class="chat-bubble mensaje">Juan: ¿Me podés mandar mañana el presupuesto actualizado?</div>
+          <div class="chat-bubble yo">Sí, mañana te lo envío.</div>
+          <div class="seta">→</div>
+          <div class="transform-result">
+            <div class="card-result">ENVIAR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+     CÓMO FUNCIONA - 3 cards con textos actualizados
+     ========================================= -->
+  <section id="como-funciona" class="como-funciona-section">
+    <div class="max-container">
+      <div class="section-header">
+        <h2 class="section-title">Cómo funciona</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card-funciona">
+          <div class="icon-funciona">1</div>
+          <h3 class="card-funciona-titulo">Conectá tus mensajes</h3>
+          <p class="card-funciona-descripcion">Integrá el canal donde recibís tus conversaciones de trabajo. Para el MVP estamos utilizando Gmail, pero el producto está pensado para incorporar otros canales en el futuro.</p>
+        </div>
+
+        <div class="card-funciona">
+          <div class="icon-funciona">2</div>
+          <h3 class="card-funciona-titulo">La IA detecta pendientes</h3>
+          <p class="card-funciona-descripcion">PendienteIA analiza los mensajes e identifica compromisos, respuestas, cobros y seguimientos.</p>
+        </div>
+
+        <div class="card-funciona">
+          <div class="icon-funciona">3</div>
+          <h3 class="card-funciona-titulo">Los ves organizados</h3>
+          <p class="card-funciona-descripcion">Los pendientes aparecen automáticamente en tu dashboard, listos para gestionar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+     PENDIENTES DETECTADOS section
+     ========================================= -->
+  <section id="pendientes" class="pendientes-section">
+    <div class="max-container">
+      <!-- Indicadores pequeños antes de los filtros -->
+      <div class="indicators-bar">
+        <div class="indicador">
+          <div class="indicador-num" id="indicator-total">0</div>
+          <div class="indicador-label"> — Pendientes</div>
+        </div>
+        <div class="indicador">
+          <div class="indicador-num" id="indicator-urgentes">0</div>
+          <div class="indicador-label"> — Urgentes</div>
+        </div>
+        <div class="indicador">
+          <div class="indicador-num" id="indicator-seguimientos">0</div>
+          <div class="indicador-label"> — Seguimiento</div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters-bar">
+        <button class="filter-btn filter-activo" data-filtro="todos">Todos</button>
+        <button class="filter-btn" data-filtro="urgentes">Urgentes</button>
+        <button class="filter-btn" data-filtro="RESPONDER">Responder</button>
+        <button class="filter-btn" data-filtro="COBRAR">Cobrar</button>
+        <button class="filter-btn" data-filtro="ENVIAR">Enviar</button>
+        <button class="filter-btn" data-filtro="HACER">Hacer</button>
+        <button class="filter-btn" data-filtro="SEGUIMIENTO">Seguimiento</button>
+      </div>
+
+      <!-- Línea de estado simple debajo del título -->
+      <div class="indicators-bar">
+        <div class="indicador">
+          <span class="indicador-punto"></span>
+          <span class="indicador-label">Gmail conectado · Sincronizado ahora</span>
+        </div>
+      </div>
+
+      <!-- Tytuł -->
+      <h2 class="pendientes-h2">Pendientes detectados</h2>
+
+      <!-- Estado vacío cuando no hay pendientes -->
+      <div id="estado-vacio" class="pendientes-vacio empty-state">
+        <div class="indicador-punto-vacio"></div>
+        <span>Aún no hay pendientes detectados.</span>
+        <span>Conectá tu Gmail para que la IA empiece a analizarlos.</span>
+      </div>
+
+      <!-- Contenedor grid una sola columna: lista de pendientes -->
+      <div class="pendientes-grid">
+        <!-- Cards se renderizarán vía JavaScript -->
+      </div>
+    </div>
+
+  <!-- =========================================
+     SECCIÓN CLOSE - antes del footer
+     ========================================= -->
+  <section class="close-section">
+    <div class="max-container">
+      <div class="close-content">
+        <h3 class="close-title">Menos mensajes olvidados. Más cosas resueltas.</h3>
+        <p class="close-texto">PendienteIA convierte conversaciones cotidianas en acciones concretas para que puedas enfocarte en hacer, no en recordar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+     FOOTER - al final de la página (fuera del flujo de las secciones)
+     ========================================= -->
+  <footer class="app-footer">
+    <div class="max-container">
+      <span class="logo-footer">PendienteIA</span>
+      <span class="footer-texto">Manuel Giménez & Florencia Iuzzolino — CoderCup 2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
